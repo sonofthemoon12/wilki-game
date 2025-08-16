@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hollow Knight Story — Game Stories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0a0b;
+      --bg-2:#111215;
+      --panel:#14161a;
+      --text:#d6d7dc;
+      --muted:#999ca3;
+      --gold:#c5a254;
+      --line:#21242a;
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+    }
+    body{ margin:0; background: var(--bg); color:var(--text); font-family:"Inter", sans-serif; }
+    h1,h2{ font-family:"Cinzel", serif; color:var(--gold); text-shadow:0 0 8px rgba(197,162,84,0.3); }
+    h1{ font-size:36px; margin:20px 0; }
+    h2{ font-size:28px; margin:20px 0; }
+    .section{ max-width:1100px; margin:40px auto; padding:0 16px; }
+    .section img{ width:100%; max-width:600px; border-radius:12px; box-shadow:var(--shadow); margin:20px 0; }
+    .section p{ line-height:1.7; margin:12px 0; color:#cfd1d7; }
+    .readmore-btn{ display:inline-block; margin-top:12px; padding:8px 16px; background:var(--gold); color:#000; text-decoration:none; font-weight:700; border-radius:6px; transition:all 0.3s ease; }
+    .readmore-btn:hover{ background:#ffd86b; transform:scale(1.05); }
+    .animate-up{ opacity:0; transform:translateY(50px); transition: all 0.8s ease-out; }
+    .animate-up.show{ opacity:1; transform:translateY(0); }
+  </style>
+</head>
+<body>
+
+<header class="section animate-up">
+  <h1>Hollow Knight Story</h1>
+  <p>Explore the full lore of Hallownest, the Pale King, Radiance, Void, and the epic struggle that shapes the kingdom.</p>
+</header>
+
+<!-- Section 1 -->
+<section class="section animate-up">
+  <h2>Hollow West and Elderbug</h2>
+  <p>The story begins when the main character steps into a land called Hollow West. There, they meet Elderbug and start asking questions about this ruined and cursed land.</p>
+  <p>Elderbug is the oldest and kindest NPC in Hollow Knight, always sitting in Dirtmouth, the starting town. He symbolizes memory, tranquility, and the connection to Hallownest's forgotten past.</p>
+  <img src="chair.jpg" alt="Elderbug in Dirtmouth">
+</section>
+
+<!-- Section 2 -->
+<section class="section animate-up">
+  <h2>Radiance and Void</h2>
+  <p>Radiance is a cosmic entity of light and dreams, once worshiped as an ancient god by the early insects of Hallownest. Beautiful and radiant, she is also dangerous and mind-controlling.</p>
+  <p>The Void is a dark, shapeless substance flowing in the depths of Hallownest, source of power, life, and sometimes death for some creatures. Over time, the Void is forgotten, and worshippers turn to Radiance, weakening it.</p>
+  <img src="jurnal.jpg" alt="Radiance vs Void">
+</section>
+
+<!-- Section 3 -->
+<section class="section animate-up">
+  <h2>The Pale King</h2>
+  <p>The Pale King is one of the most important figures, a god-like being who founded Hallownest. Originally a Wyrm, he chose physical death to reincarnate as an insect-like form. He could foresee the near future and control minds, gaining many followers.</p>
+  <p>His arrival changed the allegiance of many insects. Bees were the first to follow him, while Mantis remained neutral. Spiders eventually joined through Herrah, who fell in love with the Pale King and bore Hornet, a hybrid of Void and Spider.</p>
+  <img src="pure vesel.jpg" alt="The Pale King">
+</section>
+
+<!-- Section 4 -->
+<section class="section animate-up">
+  <h2>Dreamers and the Hollow Knight</h2>
+  <p>The Pale King chose three Dreamers—Monomon (scientist and philosopher), Lurien (silent overseer), and Herrah (spider queen)—to seal a chosen vessel, the Hollow Knight, preventing Radiance’s virus from spreading.</p>
+  <p>The Hollow Knight, an emotionless vessel, formed a father-son bond with the Pale King. Radiance regained strength through these emotions and broke the seal, spreading her power once more.</p>
+  <img src="void.jpg" alt="Dreamers sealing Hollow Knight">
+</section>
+
+<!-- Section 5 -->
+<section class="section animate-up">
+  <h2>Game Endings</h2>
+  <p>The game offers five main endings:</p>
+  <ul>
+    <li><strong>Ending 1:</strong> Defeat the three Dreamers, confront Hollow Knight, and become the next Hollow Knight yourself.</li>
+    <li><strong>Ending 2:</strong> Receive a Dream Nail from Seer, explore hidden dreams, and uncover secrets in the palace and beyond.</li>
+    <li><strong>Ending 3:</strong> Enter Hollow Knight’s mind with the Dream Nail, confront Radiance, break the curse, but sacrifice yourself while Hornet survives.</li>
+    <li><strong>Ending 4 (DLC):</strong> Meet Godseeker, defeat gods, confront Absolutely Radiance, and succumb to darkness yourself.</li>
+    <li><strong>Ending 5 (DLC):</strong> Give a powerful flower to Godseeker, prevent Radiance from spreading, and disappear alongside Godseeker.</li>
+  </ul>
+  <img src="end.jpg" alt="Hollow Knight Endings">
+</section>
+
+<footer class="section animate-up">
+  <p>© Game Stories — Hollow Knight Lore</p>
+</footer>
+
+<script>
+  const animatedItems = document.querySelectorAll('.animate-up');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const index = Array.from(animatedItems).indexOf(entry.target);
+        entry.target.style.transitionDelay = `${index * 0.15}s`;
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  animatedItems.forEach(item => observer.observe(item));
+</script>
+
+</body>
+</html>

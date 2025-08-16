@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game Stories — Wiki</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Animate Up CSS */
+    .animate-up { opacity:0; transform:translateY(50px); transition: all 0.8s ease-out; }
+    .animate-up.show { opacity:1; transform:translateY(0); }
+
+    /* Tab Styles */
+    .tabs { display: flex; margin-bottom: 20px; }
+    .tab { padding: 10px 20px; cursor: pointer; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 5px 5px 0 0; }
+    .tab.active { background-color: #fff; border-bottom: 2px solid #007bff; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header animate-up">
+    <div class="brand">
+      <span class="logo-r">G</span>
+      <span class="brand-text">ame<br>Stories</span>
+    </div>
+    <nav class="main-nav" id="mainNav">
+  <a href="#" class="nav-link animate-up">Home</a>
+  <div class="nav-dropdown">
+    <a href="#" class="nav-link animate-up">Stories</a>
+    <div class="dropdown-menu">
+      <a href="../story/index.html" class="dropdown-item">Hollow Knight</a>
+      <a href="#" class="dropdown-item">Cuphead</a>
+    </div>
+  </div>
+</nav>
+
+    <button class="hamburger animate-up" id="hamburger" aria-label="Open Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Notification -->
+  <section class="notification animate-up">
+    <p class="tiny">STORY UPDATE</p>
+    <h2 class="headline">
+      <span>NEW CHAPTER</span>
+      <span class="unlocked">AVAILABLE</span>
+    </h2>
+    <p class="subtitle">
+      Dive into the latest game stories and discover the adventures of Hollow Knight and Cuphead.
+    </p>
+    <p class="byline">Written by: Son Of The Moon</p>
+  </section>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" data-tab="hollow-knight">Hollow Knight</div>
+    <div class="tab" data-tab="cuphead">Cuphead</div>
+  </div>
+
+  <!-- Tab Contents -->
+  <div class="tab-content active" id="hollow-knight">
+    <section class="panel animate-up">
+      <div class="panel-body">
+        <div class="item-copy animate-up">
+          <h2 class="item-title"><span class="gold">Hollow Knight</span></h2>
+          <blockquote class="quote">
+            “In the depths of Hallownest, a silent knight journeys to uncover the truth.”
+          </blockquote>
+          <div class="about">
+            <h3>Story Overview:</h3>
+            <p>
+              In a world of intelligent insects, the Pale King tries to contain an infection that corrupts the minds of creatures.
+              He creates vessels to contain the infection within them. The Knight, one of these vessels, explores the underground 
+              world of Hallownest to uncover hidden secrets and confront various enemies.
+            </p>
+            <p>
+              Along the way, the player meets characters like Hornet and can reach different endings depending on their choices.
+            </p>
+			  <a href="../story/index.html" class="readmore-btn">Read More</a>
+          </div>
+        </div>
+        <div class="item-visual animate-up">
+          <div class="mask-img animate-up" style="background-image:url('hollow knight.jpg');"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tab-content" id="cuphead">
+    <section class="panel animate-up">
+      <div class="panel-body">
+        <div class="item-copy animate-up">
+          <h2 class="item-title"><span class="gold">Cuphead</span></h2>
+          <blockquote class="quote">
+            “In a 1930s cartoon world, Cuphead and his brother Mugman get caught in a bet with the Devil.”
+          </blockquote>
+          <div class="about">
+            <h3>Story Overview:</h3>
+            <p>
+              On Inkwell Isles, Cuphead and Mugman live under the care of Elder Kettle. Despite warnings, they gamble 
+              in the Devil’s casino and lose their souls. To save themselves, they must collect the soul contracts of debtors 
+              and face off against various bosses.
+            </p>
+            <p>
+              Inspired by 1930s cartoons, the game features hand-drawn animation and live jazz music, giving it a unique 
+              vintage feel.
+            </p>
+			  <a href="#" class="readmore-btn">Read More</a>
+          </div>
+        </div>
+        <div class="item-visual animate-up">
+          <div class="mask-img animate-up" style="background-image:url('cuphead.jpg');"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer animate-up">
+    <p>© Game Stories — Fan concept page</p>
+  </footer>
+
+  <script>
+    // Tab Switching
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.getAttribute('data-tab');
+        tabContents.forEach(content => {
+          if (content.id === target) {
+            content.classList.add('active');
+          } else {
+            content.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    // Mobile nav toggle
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('mainNav');
+    if (hamburger) {
+      hamburger.addEventListener('click', () => {
+        nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        nav.style.flexDirection = 'column';
+        nav.style.gap = '14px';
+        nav.style.background = '#0f1114';
+        nav.style.padding = '12px';
+        nav.style.border = '1px solid #23262d';
+        nav.style.position = 'absolute';
+        nav.style.right = '12px';
+        nav.style.top = '56px';
+        nav.style.borderRadius = '12px';
+      });
+    }
+
+    // Animate Up Wave
+    const animatedItems = document.querySelectorAll('.animate-up');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const index = Array.from(animatedItems).indexOf(entry.target);
+          entry.target.style.transitionDelay = `${index * 0.15}s`;
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    animatedItems.forEach(item => observer.observe(item));
+  </script>
+</body>
+</html>
